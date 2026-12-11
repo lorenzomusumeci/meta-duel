@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Duel · Report WCQ Düsseldorf</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Rajdhani:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ===================== NAVBAR (uguale in tutte le pagine) ===================== -->
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <img src="img/logo.svg" alt="Meta Duel">
+        </a>
+
+        <!-- Il report fa parte della sezione Tornei, quindi "attivo" è Tornei -->
+        <nav class="menu">
+            <a href="index.html">Home</a>
+            <a href="tornei.html" class="attivo">Tornei</a>
+            <a href="mazzi.html">Mazzi Più Giocati</a>
+            <a href="espansioni.html">Prossime Espansioni</a>
+        </nav>
+
+        <input type="search" class="ricerca" placeholder="Cerca...">
+    </header>
+
+
+    <!-- Percorso: qui ha tre livelli, perché il report sta dentro Tornei -->
+    <div class="contenitore">
+        <nav class="percorso percorso-report">
+            <a href="index.html">Home</a> / <a href="tornei.html">Tornei</a> / <span>WCQ Düsseldorf</span>
+        </nav>
+    </div>
+
+
+    <!-- ===================== HERO ===================== -->
+    <!-- Due classi: "hero" dà la forma (uguale alla Home), "hero-dusseldorf" sceglie la foto -->
+    <section class="hero hero-dusseldorf">
+        <div class="contenitore">
+            <span class="tag tag-oro">Report del torneo</span>
+            <h1>WCQ DÜSSELDORF</h1>
+            <p class="hero-testo">14/11/2026 · 860 giocatori · Vincitore: Jonas Weber con Elfnote Ars Magna</p>
+        </div>
+    </section>
+
+
+    <main class="contenitore">
+
+        <!-- ===================== DATI DEL TORNEO ===================== -->
+        <section class="riquadro dati-torneo">
+            <div>
+                <p class="etichetta">Nome</p>
+                <p class="dato-valore">WCQ Düsseldorf</p>
+            </div>
+            <div>
+                <p class="etichetta">Data</p>
+                <p class="dato-valore">14/11/2026</p>
+            </div>
+            <div>
+                <p class="etichetta">Tipologia</p>
+                <p class="dato-valore">WCQ</p>
+            </div>
+            <div>
+                <p class="etichetta">Giocatori</p>
+                <p class="dato-valore">860</p>
+            </div>
+        </section>
+
+
+        <!-- ===================== REPORT + MAZZO VINCITORE ===================== -->
+        <div class="report-riga">
+
+            <!-- Colonna sinistra: il testo -->
+            <div>
+                <h2 class="titolo-sezione">Report del torneo</h2>
+                <section class="riquadro testo-report">
+                    <p>Il WCQ Düsseldorf si è svolto il 14/11/2026 ed è un torneo di tipologia WCQ, valido per la qualificazione ai Campionati del Mondo. Hanno partecipato 860 giocatori, che si sono affrontati in diversi turni di gioco fino alla fase finale a eliminazione diretta.</p>
+                    <p>Il torneo è stato vinto da Jonas Weber con il mazzo Elfnote Ars Magna. Il mazzo è stato anche il più giocato dell'evento, scelto dal 22,6% dei partecipanti, e ha portato due liste nella Top 8.</p>
+                    <p>La vera sorpresa è una lista Sacred Beasts arrivata all'ottavo posto, un mazzo quasi assente dai grandi tornei. Tra gli altri mazzi in Top 8 ci sono Toon Tri-Brigade e Angelechy, con due liste ciascuno, e Artmage Ars Magna. Qui sotto trovate le percentuali di tutti i mazzi presenti al torneo e le carte più giocate.</p>
+                    <p class="nota">Testo e dati di esempio.</p>
+                </section>
+            </div>
+
+            <!-- Colonna destra: il mazzo che ha vinto -->
+            <div>
+                <h2 class="titolo-sezione">Mazzo vincitore</h2>
+                <section class="riquadro vincitore">
+                    <img src="img/mazzi/elfnote-ars-magna.jpg" alt="Illustrazione del mazzo Elfnote Ars Magna">
+                    <span class="tag tag-oro">1° posto</span>
+                    <h3>Elfnote Ars Magna</h3>
+                    <p>Jonas Weber</p>
+                </section>
+            </div>
+
+        </div>
+
+
+        <!-- ===================== MAZZI E PERCENTUALI ===================== -->
+        <h2 class="titolo-sezione">Mazzi e percentuali al torneo</h2>
+
+        <section class="riquadro">
+            <!-- Una tabella: <tr> è una riga, <th> una cella di intestazione, <td> una cella normale -->
+            <table class="tabella">
+                <tr>
+                    <th>Mazzo</th>
+                    <th class="colonna-barra">Percentuale</th>
+                    <th class="numero"></th>
+                    <th class="numero">Giocatori</th>
+                </tr>
+
+                <!-- Ogni riga: immagine + nome, barra, percentuale, numero di giocatori.
+                     La larghezza della barra colorata è uguale alla percentuale. -->
+                <tr>
+                    <td><div class="mazzo-cella"><img src="img/mazzi/elfnote-ars-magna.jpg" alt="">Elfnote Ars Magna</div></td>
+                    <td class="colonna-barra"><div class="barra"><div class="barra-piena mazzo-elfnote" style="width: 22.6%"></div></div></td>
+                    <td class="numero">22,6%</td>
+                    <td class="numero">194</td>
+                </tr>
+                <tr>
+                    <td><div class="mazzo-cella"><img src="img/mazzi/toon.jpg" alt="">Toon</div></td>
+                    <td class="colonna-barra"><div class="barra"><div class="barra-piena mazzo-toon" style="width: 19.8%"></div></div></td>
+                    <td class="numero">19,8%</td>
+                    <td class="numero">170</td>
+                </tr>
+                <tr>
+                    <td><div class="mazzo-cella"><img src="img/mazzi/angelechy.jpg" alt="">Angelechy</div></td>
+                    <td class="colonna-barra"><div class="barra"><div class="barra-piena mazzo-angelechy" style="width: 13.4%"></div></div></td>
+                    <td class="numero">13,4%</td>
+                    <td class="numero">115</td>
+                </tr>
+                <tr>
+                    <td><div class="mazzo-cella"><img src="img/mazzi/artmage-ars-magna.jpg" alt="">Artmage Ars Magna</div></td>
+                    <td class="colonna-barra"><div class="barra"><div class="barra-piena mazzo-artmage" style="width: 8.7%"></div></div></td>
+                    <td class="numero">8,7%</td>
+                    <td class="numero">75</td>
+                </tr>
+                <tr>
+                    <td><div class="mazzo-cella"><img src="img/mazzi/unchained.jpg" alt="">Unchained</div></td>
+                    <td class="colonna-barra"><div class="barra"><div class="barra-piena mazzo-unchained" style="width: 6.2%"></div></div></td>
+                    <td class="numero">6,2%</td>
+                    <td class="numero">53</td>
+                </tr>
+                <tr>
+                    <td><div class="mazzo-cella"><img src="https://images.unsplash.com/photo-1782762042616-9446017c8f30?w=200" alt="">Altri mazzi</div></td>
+                    <td class="colonna-barra"><div class="barra"><div class="barra-piena mazzo-altri" style="width: 29.4%"></div></div></td>
+                    <td class="numero">29,4%</td>
+                    <td class="numero">253</td>
+                </tr>
+            </table>
+        </section>
+
+
+        <!-- ===================== TOP 8 ===================== -->
+        <h2 class="titolo-sezione">Top 8</h2>
+
+        <section class="riquadro">
+            <table class="tabella top8">
+                <tr>
+                    <th>Pos.</th>
+                    <th>Giocatore</th>
+                    <th>Mazzo</th>
+                    <th></th>
+                </tr>
+                <tr>
+                    <td><span class="posto posto-primo">1°</span></td>
+                    <td>Jonas Weber</td>
+                    <td>Elfnote Ars Magna</td>
+                    <!-- Le prime tre liste hanno il bottone per vederle -->
+                    <td class="numero"><a href="lista-elfnote.html" class="bottone-secondario">Vedi lista</a></td>
+                </tr>
+                <tr>
+                    <td><span class="posto">2°</span></td>
+                    <td>Nome giocatore</td>
+                    <td>Toon Tri-Brigade</td>
+                    <td class="numero"><a href="lista-toon.html" class="bottone-secondario">Vedi lista</a></td>
+                </tr>
+                <tr>
+                    <td><span class="posto">3°</span></td>
+                    <td>Nome giocatore</td>
+                    <td>Angelechy</td>
+                    <td class="numero"><a href="lista-angelechy.html" class="bottone-secondario">Vedi lista</a></td>
+                </tr>
+                <tr>
+                    <td><span class="posto">4°</span></td>
+                    <td>Nome giocatore</td>
+                    <td>Elfnote Ars Magna</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td><span class="posto">5°</span></td>
+                    <td>Nome giocatore</td>
+                    <td>Toon Tri-Brigade</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td><span class="posto">6°</span></td>
+                    <td>Nome giocatore</td>
+                    <td>Artmage Ars Magna</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td><span class="posto">7°</span></td>
+                    <td>Nome giocatore</td>
+                    <td>Angelechy</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td><span class="posto">8°</span></td>
+                    <td>Nome giocatore</td>
+                    <td>Sacred Beasts</td>
+                    <td></td>
+                </tr>
+            </table>
+        </section>
+
+
+        <!-- ===================== CARTE PIÙ GIOCATE ===================== -->
+        <h2 class="titolo-sezione">Carte più giocate nel torneo</h2>
+        <p class="nota">Percentuale di giocatori del torneo che hanno inserito la carta nella propria lista (dati di esempio).</p>
+
+        <section class="riquadro carte-colonne fine-pagina">
+
+            <!-- Prima colonna: dalla 1 alla 5 -->
+            <ul class="carte-lista">
+                <li><span class="carte-numero">1.</span><span>Ash Blossom &amp; Joyous Spring</span><div class="barra"><div class="barra-piena" style="width: 95%"></div></div><span class="carte-percentuale">95%</span></li>
+                <li><span class="carte-numero">2.</span><span>Infinite Impermanence</span><div class="barra"><div class="barra-piena" style="width: 86%"></div></div><span class="carte-percentuale">86%</span></li>
+                <li><span class="carte-numero">3.</span><span>Called by the Grave</span><div class="barra"><div class="barra-piena" style="width: 71%"></div></div><span class="carte-percentuale">71%</span></li>
+                <li><span class="carte-numero">4.</span><span>Triple Tactics Talent</span><div class="barra"><div class="barra-piena" style="width: 55%"></div></div><span class="carte-percentuale">55%</span></li>
+                <li><span class="carte-numero">5.</span><span>Droll &amp; Lock Bird</span><div class="barra"><div class="barra-piena" style="width: 44%"></div></div><span class="carte-percentuale">44%</span></li>
+            </ul>
+
+            <!-- Seconda colonna: dalla 6 alla 10 -->
+            <ul class="carte-lista">
+                <li><span class="carte-numero">6.</span><span>Ghost Belle &amp; Haunted Mansion</span><div class="barra"><div class="barra-piena" style="width: 40%"></div></div><span class="carte-percentuale">40%</span></li>
+                <li><span class="carte-numero">7.</span><span>Effect Veiler</span><div class="barra"><div class="barra-piena" style="width: 33%"></div></div><span class="carte-percentuale">33%</span></li>
+                <li><span class="carte-numero">8.</span><span>Nibiru, the Primal Being</span><div class="barra"><div class="barra-piena" style="width: 31%"></div></div><span class="carte-percentuale">31%</span></li>
+                <li><span class="carte-numero">9.</span><span>Forbidden Droplet</span><div class="barra"><div class="barra-piena" style="width: 24%"></div></div><span class="carte-percentuale">24%</span></li>
+                <li><span class="carte-numero">10.</span><span>Dominus Impulse</span><div class="barra"><div class="barra-piena" style="width: 20%"></div></div><span class="carte-percentuale">20%</span></li>
+            </ul>
+
+        </section>
+
+    </main>
+
+
+    <!-- ===================== FOOTER (uguale in tutte le pagine) ===================== -->
+    <footer class="footer">
+        <div class="footer-riga">
+            <a href="index.html" class="logo">
+                <img src="img/logo.svg" alt="Meta Duel">
+            </a>
+            <nav class="footer-menu">
+                <a href="index.html">Home</a>
+                <a href="tornei.html">Tornei</a>
+                <a href="mazzi.html">Mazzi Più Giocati</a>
+                <a href="espansioni.html">Prossime Espansioni</a>
+            </nav>
+        </div>
+        <p class="footer-nota">Sito non ufficiale. Yu-Gi-Oh! e le immagini delle carte appartengono a Konami.</p>
+    </footer>
+
+</body>
+</html>

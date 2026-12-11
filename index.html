@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<!-- Dice al browser che questa è una pagina HTML5 -->
+<html lang="it">
+<!-- lang="it": la pagina è scritta in italiano -->
+
+<head>
+    <!-- Codifica dei caratteri: serve per vedere bene lettere accentate come à, è, ü -->
+    <meta charset="UTF-8">
+
+    <!-- Fa adattare la pagina alla larghezza dello schermo (anche su telefono) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Testo che compare nella scheda del browser -->
+    <title>Meta Duel · Home</title>
+
+    <!-- Font da Google Fonts: Inter per i testi, Rajdhani per i titoli -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Rajdhani:wght@700&display=swap" rel="stylesheet">
+
+    <!-- Il nostro foglio di stile (tutta la grafica è lì dentro) -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ===================== NAVBAR ===================== -->
+    <header class="navbar">
+
+        <!-- Logo: cliccandolo si torna alla Home -->
+        <a href="index.html" class="logo">
+            <!-- Il logo è un file SVG esportato dal nostro Figma (cartella img).
+                 alt = testo alternativo, letto se l'immagine non si carica -->
+            <img src="img/logo.svg" alt="Meta Duel">
+        </a>
+
+        <!-- Menu di navigazione: la classe "attivo" indica la pagina in cui siamo -->
+        <nav class="menu">
+            <a href="index.html" class="attivo">Home</a>
+            <a href="tornei.html">Tornei</a>
+            <a href="mazzi.html">Mazzi Più Giocati</a>
+            <a href="espansioni.html">Prossime Espansioni</a>
+        </nav>
+
+        <!-- Campo di ricerca (per ora solo grafico, non cerca davvero) -->
+        <input type="search" class="ricerca" placeholder="Cerca...">
+
+    </header>
+
+
+    <!-- ===================== HERO (evento del momento) ===================== -->
+    <!-- L'immagine di sfondo è impostata nel CSS, nella regola .hero -->
+    <section class="hero">
+        <div class="contenitore">
+            <span class="tag tag-oro">Evento del momento</span>
+            <h1>YCS BOLOGNA</h1>
+            <p class="hero-testo">Preparatevi per il primo torneo dopo l'uscita del set Glorious Victors</p>
+        </div>
+    </section>
+
+
+    <!-- ===================== CONTENUTO PRINCIPALE ===================== -->
+    <main class="contenitore">
+
+        <!-- Prima riga: due riquadri affiancati -->
+        <div class="riga-due-colonne">
+
+            <!-- Riquadro 1: conto alla rovescia (numeri fissi, non si aggiornano) -->
+            <section class="riquadro">
+                <p class="etichetta">Prossimo grande evento</p>
+                <h2 class="titolo-riquadro">YCS Bologna</h2>
+
+                <div class="timer">
+                    <div class="timer-casella">
+                        <span class="timer-numero">12</span>
+                        <span class="timer-unita">Giorni</span>
+                    </div>
+                    <div class="timer-casella">
+                        <span class="timer-numero">08</span>
+                        <span class="timer-unita">Ore</span>
+                    </div>
+                    <div class="timer-casella">
+                        <span class="timer-numero">45</span>
+                        <span class="timer-unita">Min</span>
+                    </div>
+                    <div class="timer-casella">
+                        <span class="timer-numero">10</span>
+                        <span class="timer-unita">Sec</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Riquadro 2: i 5 mazzi più giocati -->
+            <section class="riquadro">
+                <h2 class="titolo-piccolo">Snapshot del Meta · Top 5</h2>
+
+                <!-- ol = lista numerata -->
+                <ol class="meta-lista">
+                    <li>
+                        <span class="posizione posizione-prima">1</span>
+                        <span class="meta-nome">Toon</span>
+                        <span>24,8%</span>
+                    </li>
+                    <li>
+                        <span class="posizione">2</span>
+                        <span class="meta-nome">Elfnote Ars Magna</span>
+                        <span>18,2%</span>
+                    </li>
+                    <li>
+                        <span class="posizione">3</span>
+                        <span class="meta-nome">Angelechy</span>
+                        <span>12,5%</span>
+                    </li>
+                    <li>
+                        <span class="posizione">4</span>
+                        <span class="meta-nome">Artmage Ars Magna</span>
+                        <span>9,4%</span>
+                    </li>
+                    <li>
+                        <span class="posizione">5</span>
+                        <span class="meta-nome">Unchained</span>
+                        <span>7,1%</span>
+                    </li>
+                </ol>
+            </section>
+
+        </div>
+
+
+        <!-- Seconda riga: le ultime novità, tre schede -->
+        <section class="griglia-tre">
+
+            <!-- Scheda 1: tutta la scheda è un link -->
+            <a href="report-orlando.html" class="scheda">
+                <img src="https://images.unsplash.com/photo-1605580811843-014dd618714d?w=800" alt="Orlando di notte">
+                <span class="tag tag-viola">Torneo</span>
+                <h3>YCS Orlando - Report</h3>
+                <p>06/11/2026 · Elfnote e Angelechy continuano a dominare i tornei più importanti</p>
+            </a>
+
+            <!-- Scheda 2: l'ultimo torneo concluso (il tag è verde come i Nazionali) -->
+            <a href="report-parigi.html" class="scheda">
+                <img src="https://images.unsplash.com/photo-1540982318052-f5357b1cc18c?w=800" alt="La Tour Eiffel illuminata di notte">
+                <span class="tag tag-verde">Torneo</span>
+                <h3>Nazionale Parigi - Report</h3>
+                <p>21/11/2026 · Una sorpresa nella top 8, torna un archetipo con i suoi supporti</p>
+            </a>
+
+            <!-- Scheda 3 -->
+            <a href="espansioni.html" class="scheda">
+                <img src="https://images.unsplash.com/photo-1782762042616-9446017c8f30?w=800" alt="Carte collezionabili in mano">
+                <span class="tag tag-oro">Set attuale</span>
+                <h3>Glorious Victors</h3>
+                <p>03/12/2026 · Tre nuovi mazzi pronti a sconvolgere il meta</p>
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- ===================== FOOTER (uguale in tutte le pagine) ===================== -->
+    <footer class="footer">
+        <div class="footer-riga">
+            <a href="index.html" class="logo">
+                <img src="img/logo.svg" alt="Meta Duel">
+            </a>
+            <nav class="footer-menu">
+                <a href="index.html">Home</a>
+                <a href="tornei.html">Tornei</a>
+                <a href="mazzi.html">Mazzi Più Giocati</a>
+                <a href="espansioni.html">Prossime Espansioni</a>
+            </nav>
+        </div>
+        <p class="footer-nota">Sito non ufficiale. Yu-Gi-Oh! e le immagini delle carte appartengono a Konami.</p>
+    </footer>
+
+</body>
+</html>

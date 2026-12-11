@@ -1,0 +1,7 @@
+In questa cartella vanno le 6 immagini dei mazzi, esportate dal nostro Figma:
+
+  toon.jpg  elfnote.jpg  angelechy.jpg  artmage.jpg  unchained.jpg  altri.jpg
+
+Come fare: in Figma apri la pagina "Export · Immagini sito", seleziona i 6 rettangoli
+(sono già nominati e impostati in JPG 2x) e clicca "Export 6 layers" nel pannello a destra.
+Poi metti i file qui dentro. Questo file di testo si può cancellare dopo.

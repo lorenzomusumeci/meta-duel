@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Duel · Tornei</title>
+
+    <!-- Stessi font e stesso foglio di stile della Home -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Rajdhani:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ===================== NAVBAR (uguale in tutte le pagine) ===================== -->
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <img src="img/logo.svg" alt="Meta Duel">
+        </a>
+
+        <!-- Qui la voce "attivo" è Tornei, perché siamo in questa pagina -->
+        <nav class="menu">
+            <a href="index.html">Home</a>
+            <a href="tornei.html" class="attivo">Tornei</a>
+            <a href="mazzi.html">Mazzi Più Giocati</a>
+            <a href="espansioni.html">Prossime Espansioni</a>
+        </nav>
+
+        <input type="search" class="ricerca" placeholder="Cerca...">
+    </header>
+
+
+    <main class="contenitore">
+
+        <!-- Percorso: dice all'utente dove si trova -->
+        <nav class="percorso">
+            <a href="index.html">Home</a> / <span>Tornei</span>
+        </nav>
+
+        <h1 class="titolo-pagina">Tornei</h1>
+
+        <!-- Menu a tendina per filtrare per regione.
+             Ogni opzione ha un "value": il CSS controlla quale opzione è scelta.
+             "Tutti" (value="tutte") mostra tutti i tornei. -->
+        <select class="filtro" id="filtro-regione">
+            <option value="tutte">Tutti</option>
+            <option value="europa">Europa</option>
+            <option value="nordamerica">Nord America</option>
+            <option value="sudamerica">Sud America</option>
+        </select>
+
+        <!-- Filtri: ogni riquadro è una casella di spunta (checkbox) nascosta.
+             "checked" = all'inizio sono tutte attive.
+             Il <label> con for="..." è collegato alla casella con lo stesso id:
+             cliccando il riquadro colorato si attiva o disattiva la casella. -->
+        <div class="legenda">
+            <input type="checkbox" id="filtro-ycs" checked>
+            <label for="filtro-ycs" class="colore-ycs">YCS</label>
+
+            <input type="checkbox" id="filtro-wcq" checked>
+            <label for="filtro-wcq" class="colore-wcq">WCQ</label>
+
+            <input type="checkbox" id="filtro-nazionale" checked>
+            <label for="filtro-nazionale" class="colore-nazionale">Nazionale</label>
+        </div>
+
+
+        <!-- ===================== CALENDARIO + LISTA EVENTI ===================== -->
+
+        <!-- Scelta del mese: due "radio" nascosti con lo stesso name.
+             Con i radio se ne può scegliere solo uno alla volta.
+             "checked" = all'inizio è selezionato novembre. -->
+        <input type="radio" name="mese" id="mese-novembre" class="scelta-mese" checked>
+        <input type="radio" name="mese" id="mese-dicembre" class="scelta-mese">
+
+        <div class="tornei-riga">
+
+            <!-- Calendario di novembre 2026 -->
+            <section class="calendario calendario-novembre">
+
+                <div class="calendario-testa">
+                    <!-- Novembre è il primo mese: la freccia indietro è spenta (non cliccabile) -->
+                    <span class="freccia freccia-spenta">‹</span>
+                    <h2>Novembre 2026</h2>
+                    <!-- Questa freccia è collegata al radio di dicembre: cliccandola si passa a dicembre -->
+                    <label for="mese-dicembre" class="freccia">›</label>
+                </div>
+
+                <div class="calendario-griglia">
+                    <!-- Giorni della settimana -->
+                    <span class="giorno-settimana">L</span>
+                    <span class="giorno-settimana">M</span>
+                    <span class="giorno-settimana">M</span>
+                    <span class="giorno-settimana">G</span>
+                    <span class="giorno-settimana">V</span>
+                    <span class="giorno-settimana">S</span>
+                    <span class="giorno-settimana">D</span>
+
+                    <!-- Il 1° novembre 2026 è domenica: prima mettiamo 6 caselle vuote -->
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+
+                    <!-- I giorni del mese. Quelli con un torneo hanno tre classi:
+                         il colore (tipo di torneo), giorno-torneo e la regione -->
+                    <span>1</span>
+                    <span>2</span><span>3</span><span>4</span><span>5</span>
+                    <span class="colore-ycs giorno-torneo regione-nordamerica">6</span>
+                    <span>7</span><span>8</span>
+                    <span>9</span><span>10</span><span>11</span><span>12</span><span>13</span>
+                    <span class="colore-wcq giorno-torneo regione-europa">14</span>
+                    <span>15</span>
+                    <span>16</span><span>17</span><span>18</span><span>19</span><span>20</span>
+                    <span class="colore-nazionale giorno-torneo regione-europa">21</span>
+                    <span>22</span>
+                    <span>23</span><span>24</span><span>25</span><span>26</span>
+                    <span>27</span>
+                    <span>28</span>
+                    <span>29</span>
+                    <span>30</span>
+                </div>
+            </section>
+
+
+            <!-- Calendario di dicembre 2026 (all'inizio è nascosto) -->
+            <section class="calendario calendario-dicembre">
+
+                <div class="calendario-testa">
+                    <!-- Questa freccia riporta a novembre -->
+                    <label for="mese-novembre" class="freccia">‹</label>
+                    <h2>Dicembre 2026</h2>
+                    <!-- Dicembre è l'ultimo mese: la freccia avanti è spenta -->
+                    <span class="freccia freccia-spenta">›</span>
+                </div>
+
+                <div class="calendario-griglia">
+                    <span class="giorno-settimana">L</span>
+                    <span class="giorno-settimana">M</span>
+                    <span class="giorno-settimana">M</span>
+                    <span class="giorno-settimana">G</span>
+                    <span class="giorno-settimana">V</span>
+                    <span class="giorno-settimana">S</span>
+                    <span class="giorno-settimana">D</span>
+
+                    <!-- Il 1° dicembre 2026 è martedì: una sola casella vuota (il lunedì).
+                         Il 12 e il 19 hanno un torneo: stesse tre classi di novembre -->
+                    <span></span>
+
+                    <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+                    <span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span class="colore-ycs giorno-torneo regione-europa">12</span><span>13</span>
+                    <span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span class="colore-nazionale giorno-torneo regione-europa">19</span><span>20</span>
+                    <span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span>
+                    <span>28</span><span>29</span><span>30</span><span>31</span>
+                </div>
+            </section>
+
+
+            <!-- Lista dei tornei del mese.
+                 Ogni evento ha tre classi in più, che servono ai filtri:
+                 - il tipo di torneo (es. evento-ycs)
+                 - il mese (es. evento-novembre)
+                 - la regione (es. regione-europa) -->
+            <section class="eventi">
+
+                <article class="evento evento-ycs evento-novembre regione-nordamerica">
+                    <div class="evento-data">
+                        <span class="evento-giorno">6</span>
+                        <span class="evento-mese">NOV</span>
+                    </div>
+                    <div class="evento-info">
+                        <p><span class="tag tag-viola">YCS</span><span class="evento-stato">Concluso</span></p>
+                        <h3>YCS Orlando</h3>
+                    </div>
+                    <a href="report-orlando.html" class="bottone-secondario">Report torneo</a>
+                </article>
+
+                <article class="evento evento-wcq evento-novembre regione-europa">
+                    <div class="evento-data">
+                        <span class="evento-giorno">14</span>
+                        <span class="evento-mese">NOV</span>
+                    </div>
+                    <div class="evento-info">
+                        <p><span class="tag tag-oro">WCQ</span><span class="evento-stato">Concluso</span></p>
+                        <h3>WCQ Düsseldorf</h3>
+                    </div>
+                    <a href="report-dusseldorf.html" class="bottone-secondario">Report torneo</a>
+                </article>
+
+                <article class="evento evento-nazionale evento-novembre regione-europa">
+                    <div class="evento-data">
+                        <span class="evento-giorno">21</span>
+                        <span class="evento-mese">NOV</span>
+                    </div>
+                    <div class="evento-info">
+                        <p><span class="tag tag-verde">Nazionale</span><span class="evento-stato">Concluso</span></p>
+                        <h3>Nazionale Parigi</h3>
+                    </div>
+                    <a href="report-parigi.html" class="bottone-secondario">Report torneo</a>
+                </article>
+
+                <!-- Tornei di dicembre: non hanno ancora il report, quindi niente bottone -->
+                <article class="evento evento-ycs evento-dicembre regione-europa">
+                    <div class="evento-data">
+                        <span class="evento-giorno">12</span>
+                        <span class="evento-mese">DIC</span>
+                    </div>
+                    <div class="evento-info">
+                        <p><span class="tag tag-viola">YCS</span><span class="evento-stato">Iscrizioni aperte</span></p>
+                        <h3>YCS Bologna</h3>
+                    </div>
+                </article>
+
+                <article class="evento evento-nazionale evento-dicembre regione-europa">
+                    <div class="evento-data">
+                        <span class="evento-giorno">19</span>
+                        <span class="evento-mese">DIC</span>
+                    </div>
+                    <div class="evento-info">
+                        <p><span class="tag tag-verde">Nazionale</span><span class="evento-stato">Iscrizioni aperte</span></p>
+                        <h3>Nazionale Roma</h3>
+                    </div>
+                </article>
+
+                <!-- Messaggi "vuoto": sono tutti nascosti.
+                     Il CSS controlla la lista e mostra quello giusto
+                     SOLO se non trova tornei (vedi "Messaggi automatici" nel CSS) -->
+                <p class="eventi-vuoto messaggio-mese">Nessun torneo in programma questo mese.</p>
+                <p class="eventi-vuoto messaggio-europa">Nessun torneo in Europa questo mese.</p>
+                <p class="eventi-vuoto messaggio-nordamerica">Nessun torneo in Nord America questo mese.</p>
+                <p class="eventi-vuoto messaggio-sudamerica">Nessun torneo in Sud America questo mese.</p>
+
+            </section>
+        </div>
+
+
+        <!-- ===================== ULTIMI RISULTATI ===================== -->
+        <h2 class="titolo-sezione">Ultimi risultati</h2>
+
+        <!-- Stesse schede della Home: stesse classi, stesso stile -->
+        <section class="griglia-tre">
+
+            <a href="report-orlando.html" class="scheda">
+                <img src="https://images.unsplash.com/photo-1605580811843-014dd618714d?w=800" alt="Orlando di notte">
+                <span class="tag tag-viola">YCS</span>
+                <h3>YCS Orlando - Report</h3>
+                <!-- Per l'archivio: vincitore con il suo mazzo, data e partecipanti -->
+                <p class="scheda-vincitore">Vincitore: Lorenzin Musumes (Toon Tri-Brigade)</p>
+                <p>06/11/2026 · 1200 giocatori</p>
+                <p>Elfnote e Angelechy continuano a dominare i tornei più importanti</p>
+            </a>
+
+            <a href="report-dusseldorf.html" class="scheda">
+                <img src="https://images.unsplash.com/photo-1603017753206-a2977b2aa1b9?w=800" alt="La ruota panoramica di Düsseldorf">
+                <span class="tag tag-oro">WCQ</span>
+                <h3>WCQ Düsseldorf - Report</h3>
+                <p class="scheda-vincitore">Vincitore: Jonas Weber (Elfnote Ars Magna)</p>
+                <p>14/11/2026 · 860 giocatori</p>
+                <p>Elfnote si conferma dominante anche post banlist, Sacred Beast sorprende</p>
+            </a>
+
+            <a href="report-parigi.html" class="scheda">
+                <img src="https://images.unsplash.com/photo-1540982318052-f5357b1cc18c?w=800" alt="La Tour Eiffel illuminata di notte">
+                <span class="tag tag-verde">Nazionale</span>
+                <h3>Nazionale Parigi - Report</h3>
+                <p class="scheda-vincitore">Vincitore: Lucas Moreau (Angelechy)</p>
+                <p>21/11/2026 · 320 giocatori</p>
+                <p>Una sorpresa nella top 8, torna un archetipo con i suoi supporti</p>
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- ===================== FOOTER (uguale in tutte le pagine) ===================== -->
+    <footer class="footer">
+        <div class="footer-riga">
+            <a href="index.html" class="logo">
+                <img src="img/logo.svg" alt="Meta Duel">
+            </a>
+            <nav class="footer-menu">
+                <a href="index.html">Home</a>
+                <a href="tornei.html">Tornei</a>
+                <a href="mazzi.html">Mazzi Più Giocati</a>
+                <a href="espansioni.html">Prossime Espansioni</a>
+            </nav>
+        </div>
+        <p class="footer-nota">Sito non ufficiale. Yu-Gi-Oh! e le immagini delle carte appartengono a Konami.</p>
+    </footer>
+
+</body>
+</html>

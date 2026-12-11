@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Duel · Prossime Espansioni</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Rajdhani:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ===================== NAVBAR (uguale in tutte le pagine) ===================== -->
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <img src="img/logo.svg" alt="Meta Duel">
+        </a>
+
+        <nav class="menu">
+            <a href="index.html">Home</a>
+            <a href="tornei.html">Tornei</a>
+            <a href="mazzi.html">Mazzi Più Giocati</a>
+            <a href="espansioni.html" class="attivo">Prossime Espansioni</a>
+        </nav>
+
+        <input type="search" class="ricerca" placeholder="Cerca...">
+    </header>
+
+    <main class="contenitore">
+
+        <nav class="percorso">
+            <a href="index.html">Home</a> / <span>Prossime Espansioni</span>
+        </nav>
+
+        <h1 class="titolo-pagina">Prossime Espansioni</h1>
+        <p class="sottotitolo-pagina">Release Hub · timeline delle uscite</p>
+
+
+        <!-- Scelta del set: quattro radio nascosti con lo stesso name (si sceglie un set alla volta).
+             All'inizio è scelto Glorious Victors, il set attuale. -->
+        <input type="radio" name="set" id="set-glorious" class="scelta-set" checked>
+        <input type="radio" name="set" id="set-phoenix" class="scelta-set">
+        <input type="radio" name="set" id="set-maze" class="scelta-set">
+        <input type="radio" name="set" id="set-pride" class="scelta-set">
+
+
+        <!-- ===================== TIMELINE ===================== -->
+        <!-- Ogni voce è un <label> collegato al suo radio: cliccandola si sceglie quel set -->
+        <section class="timeline">
+
+            <label for="set-glorious" class="timeline-voce timeline-attuale">
+                <div class="timeline-linea">
+                    <span class="timeline-punto"></span>
+                    <span class="timeline-traccia"></span>
+                </div>
+                <div class="timeline-scheda">
+                    <span class="tag tag-oro">Set attuale</span>
+                    <p class="timeline-data">03/12/2026</p>
+                    <h3>Glorious Victors</h3>
+                    <p class="timeline-tipo">Deck-Build Pack · 60 carte</p>
+                </div>
+            </label>
+
+            <label for="set-phoenix" class="timeline-voce">
+                <div class="timeline-linea">
+                    <span class="timeline-punto"></span>
+                    <span class="timeline-traccia"></span>
+                </div>
+                <div class="timeline-scheda">
+                    <span class="tag tag-viola">Prossima uscita</span>
+                    <p class="timeline-data">28/01/2027</p>
+                    <h3>Immortal Phoenix</h3>
+                    <p class="timeline-tipo">Core Booster · 100 carte</p>
+                </div>
+            </label>
+
+            <label for="set-maze" class="timeline-voce">
+                <div class="timeline-linea">
+                    <span class="timeline-punto"></span>
+                    <span class="timeline-traccia"></span>
+                </div>
+                <div class="timeline-scheda">
+                    <p class="timeline-data">18/03/2027</p>
+                    <h3>Maze of Machines</h3>
+                    <p class="timeline-tipo">Booster Set · 153 carte</p>
+                </div>
+            </label>
+
+            <label for="set-pride" class="timeline-voce">
+                <div class="timeline-linea">
+                    <span class="timeline-punto"></span>
+                    <span class="timeline-traccia"></span>
+                </div>
+                <div class="timeline-scheda">
+                    <p class="timeline-data">Data TCG da annunciare</p>
+                    <h3>Pride and Soul</h3>
+                    <p class="timeline-tipo">Core Booster · N° carte da annunciare</p>
+                </div>
+            </label>
+        </section>
+
+
+        <!-- ===================== PAGINA DEL SET =====================
+             Quattro pannelli, uno per set: il CSS mostra solo quello del radio scelto -->
+        <h2 class="titolo-sezione">Pagina del set</h2>
+
+
+        <!-- ---------- Glorious Victors ---------- -->
+        <section class="set-pannello set-glorious">
+
+            <div class="riquadro set-banner">
+                <!-- Immagine del pacchetto dal sito ufficiale Konami -->
+                <img src="https://www.yugioh-card.com/eu/wp-content/uploads/2026/08/GLVI-Foil-Stack-IT-Cutout.webp" alt="Pacchetti di Glorious Victors">
+                <div class="set-info">
+                    <span class="tag tag-oro">Set attuale</span>
+                    <h2>Glorious Victors</h2>
+                    <p class="set-dati">03/12/2026 · Deck-Build Pack · 60 carte</p>
+                    <p class="set-descrizione">Tre nuovi archetipi e supporti per mazzi già esistenti. Qui sotto trovi le carte più importanti del set, con la rarità confermata e il loro possibile impatto nei mazzi competitivi.</p>
+                    <a href="set-glorious-victors.html" class="bottone">Tutte le carte</a>
+                </div>
+            </div>
+
+            <h3 class="titolo-sottosezione">Carte in evidenza</h3>
+            <div class="evidenza-griglia">
+
+                <article class="evidenza">
+                    <img src="img/carte/zenet-revelator-nefertari.jpg" alt="Zenet Revelator Nefertari">
+                    <div>
+                        <h4>Zenet Revelator Nefertari</h4>
+                        <div class="evidenza-tag">
+                            <span class="tag tag-mostro">Mostro</span>
+                            <span class="tag tag-oro">Ultra Rare</span>
+                        </div>
+                        <p>Appena evocata prepara fino a 2 Magie &quot;Zenet&quot; dal Deck: è il motore del mazzo.</p>
+                    </div>
+                </article>
+
+                <article class="evidenza">
+                    <img src="img/carte/cielo-the-veil-of-raise-moon.jpg" alt="Cielo, the Veil of Raise Moon">
+                    <div>
+                        <h4>Cielo, the Veil of Raise Moon</h4>
+                        <div class="evidenza-tag">
+                            <span class="tag tag-mostro">Mostro</span>
+                            <span class="tag tag-oro">Secret Rare</span>
+                        </div>
+                        <p>Si evoca da sola e pesca anche nel turno avversario: base di ogni lista Raise Moon.</p>
+                    </div>
+                </article>
+
+                <article class="evidenza">
+                    <img src="img/carte/trirealm-rift-darkness.jpg" alt="Trirealm Rift Darkness">
+                    <div>
+                        <h4>Trirealm Rift Darkness</h4>
+                        <div class="evidenza-tag">
+                            <span class="tag tag-mostro">Mostro</span>
+                            <span class="tag tag-oro">Ultra Rare</span>
+                        </div>
+                        <p>Bandisce 8 carte dal Deck e diventa più forte man mano che il Deck si svuota.</p>
+                    </div>
+                </article>
+
+                <article class="evidenza">
+                    <img src="img/carte/zenet-per-aarkh.jpg" alt="Zenet Per Aarkh">
+                    <div>
+                        <h4>Zenet Per Aarkh</h4>
+                        <div class="evidenza-tag">
+                            <span class="tag tag-magia">Magia</span>
+                            <span class="tag tag-oro">Ultra Rare</span>
+                        </div>
+                        <p>Cerca qualsiasi mostro &quot;Zenet&quot; dal Deck: apre quasi tutte le mani del mazzo.</p>
+                    </div>
+                </article>
+
+                <article class="evidenza">
+                    <img src="img/carte/stars-of-raise-moon.jpg" alt="Stars of Raise Moon">
+                    <div>
+                        <h4>Stars of Raise Moon</h4>
+                        <div class="evidenza-tag">
+                            <span class="tag tag-magia">Magia</span>
+                            <span class="tag tag-oro">Ultra Rare</span>
+                        </div>
+                        <p>Sceglie la prossima carta da pescare e blocca le ricerche dal Deck a entrambi.</p>
+                    </div>
+                </article>
+
+                <article class="evidenza">
+                    <img src="img/carte/trirealm-rift-verdict.jpg" alt="Trirealm Rift Verdict">
+                    <div>
+                        <h4>Trirealm Rift Verdict</h4>
+                        <div class="evidenza-tag">
+                            <span class="tag tag-trappola">Trappola</span>
+                            <span class="tag tag-oro">Rare</span>
+                        </div>
+                        <p>Risponde alle evocazioni avversarie riportando in gioco i mostri &quot;Trirealm Rift&quot;.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+
+        <!-- ---------- Immortal Phoenix ---------- -->
+        <section class="set-pannello set-phoenix">
+
+            <div class="riquadro set-banner">
+                <!-- Immagine del pacchetto dal sito ufficiale Konami -->
+                <img src="https://www.yugioh-card.com/eu/wp-content/uploads/2026/09/IMPH-Foil-Stack-IT-Cutout-1.webp" alt="Pacchetti di Immortal Phoenix">
+                <div class="set-info">
+                    <span class="tag tag-viola">Prossima uscita</span>
+                    <h2>Immortal Phoenix</h2>
+                    <p class="set-dati">28/01/2027 · Core Booster · 100 carte</p>
+                    <p class="set-descrizione">Arrivano i nuovi Dei del Sole, Winter Raven&#x27;s Forest e Reindsurm, con supporti per Ars Magna, Rikka, Salamangreat, Amazoness e Harpie Lady. Finora sono state rivelate 81 carte su 100.</p>
+                    <a href="set-immortal-phoenix.html" class="bottone">Tutte le carte</a>
+                </div>
+            </div>
+
+            <h3 class="titolo-sottosezione">Carte in evidenza</h3>
+            <div class="evidenza-griglia">
+
+                <article class="evidenza">
+                    <img src="img/carte/the-winged-dragon-of-ra-sun-god-of-darkness.jpg" alt="The Winged Dragon of Ra, Sun God of Darkness">
+                    <div>
+                        <h4>The Winged Dragon of Ra, Sun God of Darkness</h4>
+                        <div class="evidenza-tag">
+                            <span class="tag tag-mostro">Mostro</span>
+                            <span class="tag tag-oro">Ultra Rare</span>
+                        </div>
+                        <p>Immune alle altre carte, manda al Cimitero i mostri avversari scartando carte &quot;Sun God&quot;.</p>
+                    </div>
+                </article>
+
+                <article class="evidenza">
+                    <img src="img/carte/diabellze-heiress-of-the-winter-raven-s-forest.jpg" alt="Diabellze, Heiress of the Winter Raven&#x27;s Forest">
+                    <div>
+                        <h4>Diabellze, Heiress of the Winter Raven&#x27;s Forest</h4>
+                        <div class="evidenza-tag">
+                            <span class="tag tag-mostro">Mostro</span>
+                            <span class="tag tag-oro">Ultra Rare</span>
+                        </div>
+                        <p>Guadagna 700 ATK/DEF per ogni Magia/Trappola e fa tornare in mano carte dal campo.</p>
+                    </div>
+                </article>
+
+                <article class="evidenza">
+                    <img src="img/carte/ars-magna-elfnote.jpg" alt="Ars Magna Elfnote">
+                    <div>
+                        <h4>Ars Magna Elfnote</h4>
+                        <div class="evidenza-tag">
+                            <span class="tag tag-mostro">Mostro</span>
+                            <span class="tag tag-oro">Da confermare</span>
+                        </div>
+                        <p>Nuovo Link per i mazzi Elfnote e Ars Magna, già tra i più giocati del formato.</p>
+                    </div>
+                </article>
+
+                <article class="evidenza">
+                    <img src="img/carte/power-of-the-duelist.jpg" alt="Power of the Duelist">
+                    <div>
+                        <h4>Power of the Duelist</h4>
+                        <div class="evidenza-tag">
+                            <span class="tag tag-magia">Magia</span>
+                            <span class="tag tag-oro">Ultra Rare</span>
+                        </div>
+                        <p>Magia Rapida generica: bandisce, pesca o annulla in base agli Attributi dichiarati.</p>
+                    </div>
+                </article>
+
+                <article class="evidenza">
+                    <img src="img/carte/the-immortal-sun-god.jpg" alt="The Immortal Sun God">
+                    <div>
+                        <h4>The Immortal Sun God</h4>
+                        <div class="evidenza-tag">
+                            <span class="tag tag-magia">Magia</span>
+                            <span class="tag tag-oro">Da confermare</span>
+                        </div>
+                        <p>Rievoca &quot;The Winged Dragon of Ra&quot; dal Cimitero o dai banditi, anche nel turno avversario.</p>
+                    </div>
+                </article>
+
+                <article class="evidenza">
+                    <img src="img/carte/splendor-of-the-winter-raven-witch.jpg" alt="Splendor of the Winter Raven Witch">
+                    <div>
+                        <h4>Splendor of the Winter Raven Witch</h4>
+                        <div class="evidenza-tag">
+                            <span class="tag tag-trappola">Trappola</span>
+                            <span class="tag tag-oro">Da confermare</span>
+                        </div>
+                        <p>Evoca un mostro &quot;Winter Raven&quot; o la Fusione &quot;Diabell&quot;: il cuore del nuovo mazzo.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+
+        <!-- ---------- Maze of Machines ---------- -->
+        <section class="set-pannello set-maze">
+
+            <div class="riquadro set-banner">
+                <!-- Immagine del pacchetto dal sito ufficiale Konami -->
+                <img src="https://www.yugioh-card.com/eu/wp-content/uploads/2026/10/MZMC-Foil-Stack-01-EN-Cutout.webp" alt="Pacchetti di Maze of Machines">
+                <div class="set-info">
+                    <span class="tag tag-viola">In arrivo</span>
+                    <h2>Maze of Machines</h2>
+                    <p class="set-dati">18/03/2027 · Booster Set · 153 carte</p>
+                    <p class="set-descrizione">Il set punta sulle Macchine OSCURITÀ, con nuove Magie e Trappole &quot;Heavy Metal&quot;, supporti per Cubic, Marincess e Ghostrick e 10 carte da Yu-Gi-Oh! GX. Finora sono confermate 18 carte su 153.</p>
+                    <a href="set-maze-of-machines.html" class="bottone">Tutte le carte</a>
+                </div>
+            </div>
+
+            <h3 class="titolo-sottosezione">Carte in evidenza</h3>
+            <div class="evidenza-griglia">
+
+                <article class="evidenza">
+                    <img src="img/carte/crimson-nova-the-dark-cubic-lord.jpg" alt="Crimson Nova the Dark Cubic Lord">
+                    <div>
+                        <h4>Crimson Nova the Dark Cubic Lord</h4>
+                        <div class="evidenza-tag">
+                            <span class="tag tag-mostro">Mostro</span>
+                            <span class="tag tag-oro">Ultra Rare</span>
+                        </div>
+                        <p>Si evoca rivelando 3 carte &quot;Cubic&quot; ed è immune agli effetti dei mostri con 3000 ATK o meno.</p>
+                    </div>
+                </article>
+
+                <article class="evidenza">
+                    <img src="img/carte/crimson-nova-trinity-the-dark-cubic-lord.jpg" alt="Crimson Nova Trinity the Dark Cubic Lord">
+                    <div>
+                        <h4>Crimson Nova Trinity the Dark Cubic Lord</h4>
+                        <div class="evidenza-tag">
+                            <span class="tag tag-mostro">Mostro</span>
+                            <span class="tag tag-oro">Ultra Rare</span>
+                        </div>
+                        <p>Non può essere bersagliata né distrutta dall&#x27;avversario e gli dimezza i LP quando attacca.</p>
+                    </div>
+                </article>
+
+                <article class="evidenza">
+                    <img src="img/carte/ghostrick-angel-of-mischief.jpg" alt="Ghostrick Angel of Mischief">
+                    <div>
+                        <h4>Ghostrick Angel of Mischief</h4>
+                        <div class="evidenza-tag">
+                            <span class="tag tag-mostro">Mostro</span>
+                            <span class="tag tag-oro">Ultra Rare</span>
+                        </div>
+                        <p>Con 10 Materiali Xyz vinci il Duello: torna in Ultra Rare per i mazzi Ghostrick.</p>
+                    </div>
+                </article>
+
+                <article class="evidenza">
+                    <img src="img/carte/marincess-aqua-argonaut.jpg" alt="Marincess Aqua Argonaut">
+                    <div>
+                        <h4>Marincess Aqua Argonaut</h4>
+                        <div class="evidenza-tag">
+                            <span class="tag tag-mostro">Mostro</span>
+                            <span class="tag tag-oro">Ultra Rare</span>
+                        </div>
+                        <p>Rimanda in mano una carta avversaria e attira su di sé gli attacchi: chiave per Marincess.</p>
+                    </div>
+                </article>
+
+                <article class="evidenza">
+                    <img src="img/carte/b-l-a-c-k-parfait.jpg" alt="B.L.A.C.K. Parfait">
+                    <div>
+                        <h4>B.L.A.C.K. Parfait</h4>
+                        <div class="evidenza-tag">
+                            <span class="tag tag-magia">Magia</span>
+                            <span class="tag tag-oro">Da confermare</span>
+                        </div>
+                        <p>Cerca un mostro &quot;Magician Girl&quot; dal Deck e ne evoca un altro quando l&#x27;avversario evoca.</p>
+                    </div>
+                </article>
+
+                <article class="evidenza">
+                    <img src="img/carte/dominus-spark.jpg" alt="Dominus Spark">
+                    <div>
+                        <h4>Dominus Spark</h4>
+                        <div class="evidenza-tag">
+                            <span class="tag tag-trappola">Trappola</span>
+                            <span class="tag tag-oro">Da confermare</span>
+                        </div>
+                        <p>Bandisce un mostro avversario e si attiva anche dalla mano dopo effetti in mano o Cimitero.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+
+        <!-- ---------- Pride and Soul ---------- -->
+        <section class="set-pannello set-pride">
+
+            <div class="riquadro set-banner">
+                <!-- Immagine del pacchetto dal sito ufficiale Konami -->
+                <img src="https://www.yugioh-card.com/japan/products/package/cg2163.png" alt="Pacchetti di Pride and Soul">
+                <div class="set-info">
+                    <span class="tag tag-viola">Annunciato in Giappone</span>
+                    <h2>Pride and Soul</h2>
+                    <p class="set-dati">23/01/2027 in Giappone · Core Booster · data TCG da annunciare</p>
+                    <p class="set-descrizione">Set dedicato a Seto Kaiba: il nome richiama il duello contro Ishizu in cui evoca il Drago Bianco Occhi Blu. Uscirà prima in Giappone; data TCG e carte non sono ancora state annunciate.</p>
+                </div>
+            </div>
+
+            <h3 class="titolo-sottosezione">Carte in evidenza</h3>
+            <p class="messaggio-vuoto">Le carte di Pride and Soul non sono ancora state rivelate.</p>
+        </section>
+
+        <!-- Spazio prima del footer -->
+        <div class="fine-pagina"></div>
+
+    </main>
+
+    <!-- ===================== FOOTER (uguale in tutte le pagine) ===================== -->
+    <footer class="footer">
+        <div class="footer-riga">
+            <a href="index.html" class="logo">
+                <img src="img/logo.svg" alt="Meta Duel">
+            </a>
+            <nav class="footer-menu">
+                <a href="index.html">Home</a>
+                <a href="tornei.html">Tornei</a>
+                <a href="mazzi.html">Mazzi Più Giocati</a>
+                <a href="espansioni.html">Prossime Espansioni</a>
+            </nav>
+        </div>
+        <p class="footer-nota">Sito non ufficiale. Yu-Gi-Oh! e le immagini delle carte appartengono a Konami.</p>
+    </footer>
+
+</body>
+</html>
