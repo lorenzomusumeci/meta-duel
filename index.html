@@ -42,9 +42,6 @@
             <a href="espansioni.html">Prossime Espansioni</a>
         </nav>
 
-        <!-- Campo di ricerca (per ora solo grafico, non cerca davvero) -->
-        <input type="search" class="ricerca" placeholder="Cerca...">
-
     </header>
 
 
@@ -65,26 +62,28 @@
         <!-- Prima riga: due riquadri affiancati -->
         <div class="riga-due-colonne">
 
-            <!-- Riquadro 1: conto alla rovescia (numeri fissi, non si aggiornano) -->
+            <!-- Riquadro 1: conto alla rovescia.
+                 I numeri li aggiorna ogni secondo js/countdown.js.
+                 data-evento = data e ora dell'evento (anno-mese-giornoTore:minuti) -->
             <section class="riquadro">
                 <p class="etichetta">Prossimo grande evento</p>
-                <h2 class="titolo-riquadro">YCS Bologna</h2>
+                <h2 class="titolo-riquadro">Nazionale Roma</h2>
 
-                <div class="timer">
+                <div class="timer" data-evento="2026-12-19T10:00">
                     <div class="timer-casella">
-                        <span class="timer-numero">12</span>
+                        <span class="timer-numero" id="giorni">00</span>
                         <span class="timer-unita">Giorni</span>
                     </div>
                     <div class="timer-casella">
-                        <span class="timer-numero">08</span>
+                        <span class="timer-numero" id="ore">00</span>
                         <span class="timer-unita">Ore</span>
                     </div>
                     <div class="timer-casella">
-                        <span class="timer-numero">45</span>
+                        <span class="timer-numero" id="minuti">00</span>
                         <span class="timer-unita">Min</span>
                     </div>
                     <div class="timer-casella">
-                        <span class="timer-numero">10</span>
+                        <span class="timer-numero" id="secondi">00</span>
                         <span class="timer-unita">Sec</span>
                     </div>
                 </div>
@@ -165,15 +164,13 @@
             <a href="index.html" class="logo">
                 <img src="img/logo.svg" alt="Meta Duel">
             </a>
-            <nav class="footer-menu">
-                <a href="index.html">Home</a>
-                <a href="tornei.html">Tornei</a>
-                <a href="mazzi.html">Mazzi Più Giocati</a>
-                <a href="espansioni.html">Prossime Espansioni</a>
-            </nav>
+            <p class="footer-nota">Sito non ufficiale. Yu-Gi-Oh! e le immagini delle carte appartengono a Konami.</p>
         </div>
-        <p class="footer-nota">Sito non ufficiale. Yu-Gi-Oh! e le immagini delle carte appartengono a Konami.</p>
     </footer>
+
+    <!-- Il nostro unico file JavaScript: il conto alla rovescia.
+         Va in fondo, così quando parte il timer è già nella pagina -->
+    <script src="js/countdown.js"></script>
 
 </body>
 </html>

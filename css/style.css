@@ -20,6 +20,13 @@
     --arancio: #FF8B53;         /* mazzo Artmage (pagine report) */
     --rosa: #BC5A84;            /* mazzo Unchained (pagine report) */
     --magia: #1D9E74;           /* tag delle carte Magia (pagine espansioni) */
+
+    /* HOVER (passaggio del mouse): sono di tre tipi in tutto il sito
+       1. riquadri e schede: il bordo diventa viola chiaro (--hover)
+       2. bottoni pieni (oro, tag colorati): diventano un po' più luminosi (brightness)
+       3. bottoni con il bordo e voci del menu: si riempiono di viola */
+    --hover: #A592FF;                          /* viola chiaro, ben visibile sul fondo scuro */
+    --hover-sfondo: rgba(124, 92, 255, 0.35);  /* viola trasparente per lo sfondo del menu */
 }
 
 
@@ -73,8 +80,8 @@ select:focus-visible {
 
 /* ---------- 3. NAVBAR ---------- */
 .navbar {
-    display: flex;                   /* mette logo, menu e ricerca sulla stessa riga */
-    justify-content: space-between;  /* logo a sinistra, ricerca a destra, menu in mezzo */
+    display: flex;                   /* mette logo e menu sulla stessa riga */
+    justify-content: space-between;  /* logo a sinistra, menu a destra */
     align-items: center;             /* allinea tutto in verticale al centro */
     padding: 18px 64px;
     background-color: var(--card);
@@ -107,7 +114,7 @@ select:focus-visible {
 
 /* Quando il mouse passa sopra una voce del menu */
 .menu a:hover {
-    background-color: var(--bordo);
+    background-color: var(--hover-sfondo);
 }
 
 /* La voce della pagina in cui ci troviamo */
@@ -115,16 +122,6 @@ select:focus-visible {
     background-color: var(--viola);
 }
 
-.ricerca {
-    width: 150px;
-    padding: 9px 16px;
-    border: 1px solid var(--bordo);
-    border-radius: 999px;            /* bordi completamente arrotondati */
-    background-color: var(--sfondo);
-    color: var(--testo);
-    font-family: "Inter", sans-serif;
-    font-size: 14px;
-}
 
 
 /* ---------- 4. ELEMENTI RIUTILIZZABILI ---------- */
@@ -156,11 +153,11 @@ select:focus-visible {
     background-color: var(--oro);
     color: var(--sfondo);
     font-weight: 600;
-    transition: opacity 0.15s;
+    transition: filter 0.15s;
 }
 
 .bottone:hover {
-    opacity: 0.85;                   /* al passaggio del mouse diventa un po' trasparente */
+    filter: brightness(1.15);        /* al passaggio del mouse diventa più luminoso */
 }
 
 /* Bottone secondario (solo bordo viola) */
@@ -172,11 +169,12 @@ select:focus-visible {
     color: #A592FF;                  /* viola chiaro, si legge meglio sul fondo scuro */
     font-weight: 600;
     white-space: nowrap;             /* il testo del bottone non va a capo */
-    transition: background-color 0.15s;
+    transition: background-color 0.15s, color 0.15s;
 }
 
 .bottone-secondario:hover {
-    background-color: var(--bordo);
+    background-color: var(--viola);  /* si riempie di viola */
+    color: var(--testo);
 }
 
 /* Pillola verde (tornei Nazionali) */
@@ -201,7 +199,12 @@ select:focus-visible {
 }
 
 .percorso a {
-    color: #A592FF;
+    color: var(--hover);
+    transition: color 0.15s;
+}
+
+.percorso a:hover {
+    color: var(--testo);
 }
 
 /* La pagina in cui ci troviamo è bianca */
@@ -377,7 +380,7 @@ select:focus-visible {
 
 /* Al passaggio del mouse il bordo diventa viola */
 .scheda:hover {
-    border-color: var(--viola);
+    border-color: var(--hover);
 }
 
 .scheda img {
@@ -413,31 +416,20 @@ select:focus-visible {
     color: var(--testo-secondario);
 }
 
-/* Prima riga: logo a sinistra, link alle sezioni a destra */
+/* Logo a sinistra, nota a destra */
 .footer-riga {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;                 /* sul telefono i link vanno sotto il logo */
-    gap: 16px;
+    flex-wrap: wrap;                 /* sul telefono la nota va sotto il logo */
+    gap: 12px;
 }
 
 .footer .logo img {
     height: 24px;                    /* logo più piccolo che nella navbar */
 }
 
-.footer-menu {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-}
-
-.footer-menu a:hover {
-    color: var(--testo);
-}
-
 .footer-nota {
-    margin-top: 12px;
     font-size: 13px;
 }
 
@@ -471,7 +463,7 @@ select:focus-visible {
 
 /* Al passaggio del mouse si colora solo il bordo, come le schede */
 .filtro:hover {
-    border-color: var(--viola);
+    border-color: var(--hover);
 }
 
 /* Quando la tendina è aperta (cliccata) resta solo il contorno oro:
@@ -501,7 +493,11 @@ select:focus-visible {
     font-size: 18px;
     cursor: pointer;                 /* la manina: fa capire che si può cliccare */
     user-select: none;               /* il testo non si evidenzia cliccando */
-    transition: opacity 0.15s;
+    transition: opacity 0.15s, filter 0.15s;
+}
+
+.legenda label:hover {
+    filter: brightness(1.15);
 }
 
 /* Nascondiamo la casella di spunta (resta usabile anche con la tastiera) */
@@ -580,6 +576,11 @@ select:focus-visible {
 /* Le frecce cliccabili mostrano la manina */
 label.freccia {
     cursor: pointer;
+    transition: border-color 0.15s;
+}
+
+label.freccia:hover {
+    border-color: var(--hover);
 }
 
 /* Freccia spenta: sbiadita e non cliccabile */
@@ -853,14 +854,15 @@ main:has(#filtro-nazionale:not(:checked)) .evento-nazionale {
     margin-bottom: 14px;
 }
 
-/* Testo piccolo e grigio (es. "Testo e dati di esempio") */
+/* Testo piccolo e grigio (es. la spiegazione sotto le carte più giocate) */
 .nota {
     font-size: 13px;
     color: var(--testo-secondario);
     margin-top: 8px;
 }
 
-.testo-report .nota {
+/* L'ultimo paragrafo del report non ha spazio sotto */
+.testo-report p:last-child {
     margin-bottom: 0;
 }
 
@@ -1049,6 +1051,7 @@ main:has(#filtro-nazionale:not(:checked)) .evento-nazionale {
     display: grid;
     gap: 16px;
     margin-top: 12px;
+    grid-auto-flow: dense;           /* "riempi i buchi": vedi la spiegazione dei pannelli più sotto */
 }
 
 .griglia-mazzi-3 {
@@ -1111,7 +1114,7 @@ main:has(#filtro-nazionale:not(:checked)) .evento-nazionale {
     color: var(--testo-secondario);
 }
 
-/* Nei mazzi del Tier 1 (che sono <label>) i pezzi interni sono <span>:
+/* Le schede dei mazzi sono <label>: i pezzi interni sono <span>,
    li facciamo comportare come blocchi */
 .mazzo .barra,
 .mazzo .barra-piena,
@@ -1119,9 +1122,11 @@ main:has(#filtro-nazionale:not(:checked)) .evento-nazionale {
     display: block;
 }
 
-/* SCELTA DEL MAZZO (solo Tier 1)
-   Ogni scheda è un <label> con dentro un radio nascosto: cliccandola il radio si attiva.
-   Il radio sta dentro la scheda, così il browser non sposta la pagina quando lo attiva. */
+/* SCELTA DEL MAZZO (vale per tutti i 13 mazzi, con le stesse regole)
+   - ogni scheda è un <label> con dentro un radio nascosto (classe "apri");
+     tutti i radio hanno name="mazzo", quindi è aperto un solo mazzo alla volta
+   - subito dopo la scheda, nell'HTML, c'è il suo pannello "Liste in Top"
+   - il radio sta dentro la scheda: così il browser non sposta la pagina */
 .mazzo-scelta {
     position: relative;              /* il "chiudi" si posiziona sopra questa scheda */
 }
@@ -1131,7 +1136,7 @@ label.mazzo {
 }
 
 label.mazzo:hover {
-    border-color: var(--viola);
+    border-color: var(--hover);
 }
 
 .scelta-mazzo {
@@ -1141,8 +1146,8 @@ label.mazzo:hover {
     opacity: 0;                      /* il radio c'è ma non si vede */
 }
 
-/* "Chiudi": un secondo label, invisibile, che copre la scheda solo quando il mazzo è aperto.
-   Cliccando di nuovo la scheda si clicca lui: sceglie un radio "nessun mazzo" e il pannello si chiude. */
+/* "Chiudi": un secondo label, invisibile, che copre la scheda solo quando è aperta.
+   Cliccando di nuovo la scheda si clicca lui: sceglie un altro radio e il pannello si chiude. */
 .mazzo-chiudi {
     display: none;
     position: absolute;
@@ -1153,29 +1158,30 @@ label.mazzo:hover {
     cursor: pointer;
 }
 
-main:has(#mazzo-toon:checked) .chiudi-toon,
-main:has(#mazzo-elfnote:checked) .chiudi-elfnote,
-main:has(#mazzo-angelechy:checked) .chiudi-angelechy {
-    display: block;
+/* Quando il radio "apri" di una scheda è scelto... */
+.mazzo-scelta:has(.apri:checked) .mazzo {
+    border-color: var(--oro);        /* ...la scheda ha il bordo oro */
 }
 
-/* Il mazzo aperto ha il bordo oro */
-main:has(#mazzo-toon:checked) .scheda-toon,
-main:has(#mazzo-elfnote:checked) .scheda-elfnote,
-main:has(#mazzo-angelechy:checked) .scheda-angelechy {
-    border-color: var(--oro);
+.mazzo-scelta:has(.apri:checked) .mazzo-chiudi {
+    display: block;                  /* ...compare il "chiudi" sopra la scheda */
 }
 
-/* Pannelli "Liste in Top": nascosti, si vede solo quello del mazzo aperto */
+.mazzo-scelta:has(.apri:checked) + .liste-top {
+    display: block;                  /* ...e compare il suo pannello ("+" = l'elemento subito dopo) */
+}
+
+/* Il pannello sta nella griglia ma occupa tutta la riga (dalla prima all'ultima colonna).
+   Così va a capo sotto le schede; grazie a "grid-auto-flow: dense" le schede che
+   nell'HTML vengono dopo il pannello tornano su a riempire i posti liberi della riga. */
 .liste-top {
     display: none;
-    margin-top: 20px;
+    grid-column: 1 / -1;
 }
 
-main:has(#mazzo-toon:checked) #lista-toon,
-main:has(#mazzo-elfnote:checked) #lista-elfnote,
-main:has(#mazzo-angelechy:checked) #lista-angelechy {
-    display: block;
+/* Messaggio quando un mazzo non ha liste (più basso di quello delle espansioni) */
+.liste-top .messaggio-vuoto {
+    padding: 32px 24px;
 }
 
 /* Scheda di una lista: immagine del mazzo con i testi sopra */
@@ -1285,6 +1291,11 @@ main:has(#mazzo-angelechy:checked) #lista-angelechy {
 
 .lista-dati .dato-valore {
     font-size: 22px;
+}
+
+/* Il nome del torneo è un link al report */
+.lista-dati a:hover {
+    color: var(--hover);
 }
 
 /* Numero di carte accanto al titolo (es. "48 carte") */
@@ -1408,7 +1419,7 @@ main:has(#mazzo-angelechy:checked) #lista-angelechy {
 }
 
 .timeline-voce:hover .timeline-scheda {
-    border-color: var(--bordo);
+    border-color: var(--hover);
 }
 
 .timeline-scheda .tag {
@@ -1595,11 +1606,11 @@ main:has(#set-pride:checked) .set-pride {
     border-radius: 10px;
     font-weight: 600;
     color: var(--sfondo);
-    transition: opacity 0.15s;
+    transition: filter 0.15s;
 }
 
 .salta a:hover {
-    opacity: 0.85;
+    filter: brightness(1.15);
 }
 
 .salta-mostri   { background-color: var(--arancio); }

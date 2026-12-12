@@ -26,8 +26,6 @@
             <a href="mazzi.html" class="attivo">Mazzi Più Giocati</a>
             <a href="espansioni.html">Prossime Espansioni</a>
         </nav>
-
-        <input type="search" class="ricerca" placeholder="Cerca...">
     </header>
 
     <main class="contenitore">
@@ -39,115 +37,109 @@
         <h1 class="titolo-pagina">Mazzi Più Giocati</h1>
         <p class="sottotitolo-pagina">Classifica del metagame per Tier · share % e piazzamenti in Top</p>
 
+        <!-- COME FUNZIONA (vedi CSS, sezione 11)
+             Ogni mazzo ha due pezzi uno dopo l'altro:
+             1. la scheda: un <label> con dentro un radio nascosto (name="mazzo").
+                Cliccandola il radio si attiva e si apre il pannello.
+                Il secondo <label> ("chiudi") copre la scheda solo quando è aperta:
+                cliccando di nuovo si sceglie un altro radio e il pannello si chiude.
+             2. il pannello "Liste in Top", nascosto finché la scheda non è aperta.
+             Solo i mazzi del Tier 1 hanno una lista: gli altri mostrano un messaggio. -->
 
-        <!-- ===================== TIER 1 =====================
-             Ogni mazzo del Tier 1 è un <label> con dentro un radio nascosto (name="mazzo"):
-             cliccandolo si apre il suo pannello "Liste in Top" (vedi CSS, sezione 11).
-             Il secondo <label> ("chiudi") copre la scheda solo quando è aperta:
-             cliccando di nuovo si sceglie "nessun mazzo" e il pannello si chiude. -->
+
+        <!-- ===================== TIER 1 ===================== -->
         <span class="tag tag-oro tier">Tier 1</span>
         <section class="griglia-mazzi-3">
 
             <div class="mazzo-scelta">
-                <label class="mazzo scheda-toon">
-                    <input type="radio" name="mazzo" id="mazzo-toon" class="scelta-mazzo">
+                <label class="mazzo">
+                    <input type="radio" name="mazzo" class="scelta-mazzo apri">
                     <img src="img/mazzi/toon.jpg" alt="Illustrazione del mazzo Toon">
                     <span class="mazzo-riga">
                         <span class="mazzo-nome">Toon</span>
                         <span class="mazzo-percentuale">24,8%</span>
                     </span>
-                    <!-- La barra è larga quanto la percentuale -->
                     <span class="barra"><span class="barra-piena mazzo-toon" style="width: 24.8%"></span></span>
                     <span class="mazzo-top">41 piazzamenti in Top</span>
                 </label>
-                <label class="mazzo-chiudi chiudi-toon">
+                <label class="mazzo-chiudi">
                     <input type="radio" name="mazzo" class="scelta-mazzo">
                 </label>
             </div>
+            <section class="riquadro liste-top">
+                <h2 class="titolo-riquadro">Liste in Top</h2>
+                <div class="lista-card">
+                    <img src="img/mazzi/toon.jpg" alt="">
+                    <span class="tag tag-viola">YCS Orlando</span>
+                    <div class="lista-card-info">
+                        <div>
+                            <h3>Toon Tri-Brigade</h3>
+                            <span class="pillola">1° posto · 1200 giocatori · 06/11/2026 · Lorenzin Musumes</span>
+                        </div>
+                        <a href="lista-toon.html" class="bottone-secondario">Vedi lista</a>
+                    </div>
+                </div>
+            </section>
 
             <div class="mazzo-scelta">
-                <label class="mazzo scheda-elfnote">
-                    <input type="radio" name="mazzo" id="mazzo-elfnote" class="scelta-mazzo">
+                <label class="mazzo">
+                    <input type="radio" name="mazzo" class="scelta-mazzo apri">
                     <img src="img/mazzi/elfnote-ars-magna.jpg" alt="Illustrazione del mazzo Elfnote Ars Magna">
                     <span class="mazzo-riga">
                         <span class="mazzo-nome">Elfnote Ars Magna</span>
                         <span class="mazzo-percentuale">18,2%</span>
                     </span>
-                    <!-- La barra è larga quanto la percentuale -->
                     <span class="barra"><span class="barra-piena" style="width: 18.2%"></span></span>
                     <span class="mazzo-top">33 piazzamenti in Top</span>
                 </label>
-                <label class="mazzo-chiudi chiudi-elfnote">
+                <label class="mazzo-chiudi">
                     <input type="radio" name="mazzo" class="scelta-mazzo">
                 </label>
             </div>
+            <section class="riquadro liste-top">
+                <h2 class="titolo-riquadro">Liste in Top</h2>
+                <div class="lista-card">
+                    <img src="img/mazzi/elfnote-ars-magna.jpg" alt="">
+                    <span class="tag tag-oro">WCQ Düsseldorf</span>
+                    <div class="lista-card-info">
+                        <div>
+                            <h3>Elfnote Ars Magna</h3>
+                            <span class="pillola">1° posto · 860 giocatori · 14/11/2026 · Jonas Weber</span>
+                        </div>
+                        <a href="lista-elfnote.html" class="bottone-secondario">Vedi lista</a>
+                    </div>
+                </div>
+            </section>
 
             <div class="mazzo-scelta">
-                <label class="mazzo scheda-angelechy">
-                    <input type="radio" name="mazzo" id="mazzo-angelechy" class="scelta-mazzo">
+                <label class="mazzo">
+                    <input type="radio" name="mazzo" class="scelta-mazzo apri">
                     <img src="img/mazzi/angelechy.jpg" alt="Illustrazione del mazzo Angelechy">
                     <span class="mazzo-riga">
                         <span class="mazzo-nome">Angelechy</span>
                         <span class="mazzo-percentuale">12,5%</span>
                     </span>
-                    <!-- La barra è larga quanto la percentuale -->
                     <span class="barra"><span class="barra-piena" style="width: 12.5%"></span></span>
                     <span class="mazzo-top">24 piazzamenti in Top</span>
                 </label>
-                <label class="mazzo-chiudi chiudi-angelechy">
+                <label class="mazzo-chiudi">
                     <input type="radio" name="mazzo" class="scelta-mazzo">
                 </label>
             </div>
-        </section>
-
-
-        <!-- ===================== LISTE IN TOP =====================
-             Tre pannelli nascosti, uno per ogni mazzo del Tier 1.
-             Si vede solo quello del mazzo cliccato. -->
-
-        <section class="riquadro liste-top" id="lista-toon">
-            <h2 class="titolo-riquadro">Liste in Top</h2>
-            <div class="lista-card">
-                <img src="img/mazzi/toon.jpg" alt="">
-                <span class="tag tag-viola">YCS Orlando</span>
-                <div class="lista-card-info">
-                    <div>
-                        <h3>Toon Tri-Brigade</h3>
-                        <span class="pillola">1° posto · 1200 giocatori · 06/11/2026 · Lorenzin Musumes</span>
+            <section class="riquadro liste-top">
+                <h2 class="titolo-riquadro">Liste in Top</h2>
+                <div class="lista-card">
+                    <img src="img/mazzi/angelechy.jpg" alt="">
+                    <span class="tag tag-verde">Nazionale Parigi</span>
+                    <div class="lista-card-info">
+                        <div>
+                            <h3>Angelechy</h3>
+                            <span class="pillola">1° posto · 320 giocatori · 21/11/2026 · Lucas Moreau</span>
+                        </div>
+                        <a href="lista-angelechy.html" class="bottone-secondario">Vedi lista</a>
                     </div>
-                    <a href="lista-toon.html" class="bottone-secondario">Vedi lista</a>
                 </div>
-            </div>
-        </section>
-
-        <section class="riquadro liste-top" id="lista-elfnote">
-            <h2 class="titolo-riquadro">Liste in Top</h2>
-            <div class="lista-card">
-                <img src="img/mazzi/elfnote-ars-magna.jpg" alt="">
-                <span class="tag tag-oro">WCQ Düsseldorf</span>
-                <div class="lista-card-info">
-                    <div>
-                        <h3>Elfnote Ars Magna</h3>
-                        <span class="pillola">1° posto · 860 giocatori · 14/11/2026 · Jonas Weber</span>
-                    </div>
-                    <a href="lista-elfnote.html" class="bottone-secondario">Vedi lista</a>
-                </div>
-            </div>
-        </section>
-
-        <section class="riquadro liste-top" id="lista-angelechy">
-            <h2 class="titolo-riquadro">Liste in Top</h2>
-            <div class="lista-card">
-                <img src="img/mazzi/angelechy.jpg" alt="">
-                <span class="tag tag-verde">Nazionale Parigi</span>
-                <div class="lista-card-info">
-                    <div>
-                        <h3>Angelechy</h3>
-                        <span class="pillola">1° posto · 320 giocatori · 21/11/2026 · Lucas Moreau</span>
-                    </div>
-                    <a href="lista-angelechy.html" class="bottone-secondario">Vedi lista</a>
-                </div>
-            </div>
+            </section>
         </section>
 
 
@@ -155,55 +147,105 @@
         <span class="tag tag-viola tier">Tier 2</span>
         <section class="griglia-mazzi-5">
 
-            <div class="mazzo">
-                <img src="img/mazzi/artmage-ars-magna.jpg" alt="Illustrazione del mazzo Artmage Ars Magna">
-                <div class="mazzo-riga">
-                    <span class="mazzo-nome">Artmage Ars Magna</span>
-                    <span class="mazzo-percentuale">9,4%</span>
-                </div>
-                <div class="barra"><div class="barra-piena" style="width: 9.4%"></div></div>
-                <p class="mazzo-top">17 piazzamenti in Top</p>
+            <div class="mazzo-scelta">
+                <label class="mazzo">
+                    <input type="radio" name="mazzo" class="scelta-mazzo apri">
+                    <img src="img/mazzi/artmage-ars-magna.jpg" alt="Illustrazione del mazzo Artmage Ars Magna">
+                    <span class="mazzo-riga">
+                        <span class="mazzo-nome">Artmage Ars Magna</span>
+                        <span class="mazzo-percentuale">9,4%</span>
+                    </span>
+                    <span class="barra"><span class="barra-piena" style="width: 9.4%"></span></span>
+                    <span class="mazzo-top">17 piazzamenti in Top</span>
+                </label>
+                <label class="mazzo-chiudi">
+                    <input type="radio" name="mazzo" class="scelta-mazzo">
+                </label>
             </div>
+            <section class="riquadro liste-top">
+                <h2 class="titolo-riquadro">Liste in Top</h2>
+                <p class="messaggio-vuoto">Al momento non ci sono liste in Top per questo mazzo.</p>
+            </section>
 
-            <div class="mazzo">
-                <img src="img/mazzi/unchained.jpg" alt="Illustrazione del mazzo Unchained">
-                <div class="mazzo-riga">
-                    <span class="mazzo-nome">Unchained</span>
-                    <span class="mazzo-percentuale">7,1%</span>
-                </div>
-                <div class="barra"><div class="barra-piena" style="width: 7.1%"></div></div>
-                <p class="mazzo-top">13 piazzamenti in Top</p>
+            <div class="mazzo-scelta">
+                <label class="mazzo">
+                    <input type="radio" name="mazzo" class="scelta-mazzo apri">
+                    <img src="img/mazzi/unchained.jpg" alt="Illustrazione del mazzo Unchained">
+                    <span class="mazzo-riga">
+                        <span class="mazzo-nome">Unchained</span>
+                        <span class="mazzo-percentuale">7,1%</span>
+                    </span>
+                    <span class="barra"><span class="barra-piena" style="width: 7.1%"></span></span>
+                    <span class="mazzo-top">13 piazzamenti in Top</span>
+                </label>
+                <label class="mazzo-chiudi">
+                    <input type="radio" name="mazzo" class="scelta-mazzo">
+                </label>
             </div>
+            <section class="riquadro liste-top">
+                <h2 class="titolo-riquadro">Liste in Top</h2>
+                <p class="messaggio-vuoto">Al momento non ci sono liste in Top per questo mazzo.</p>
+            </section>
 
-            <div class="mazzo">
-                <img src="img/mazzi/light-and-darkness-ritual.jpg" alt="Illustrazione del mazzo Light and Darkness Ritual">
-                <div class="mazzo-riga">
-                    <span class="mazzo-nome">Light and Darkness Ritual</span>
-                    <span class="mazzo-percentuale">4,7%</span>
-                </div>
-                <div class="barra"><div class="barra-piena" style="width: 4.7%"></div></div>
-                <p class="mazzo-top">9 piazzamenti in Top</p>
+            <div class="mazzo-scelta">
+                <label class="mazzo">
+                    <input type="radio" name="mazzo" class="scelta-mazzo apri">
+                    <img src="img/mazzi/light-and-darkness-ritual.jpg" alt="Illustrazione del mazzo Light and Darkness Ritual">
+                    <span class="mazzo-riga">
+                        <span class="mazzo-nome">Light and Darkness Ritual</span>
+                        <span class="mazzo-percentuale">4,7%</span>
+                    </span>
+                    <span class="barra"><span class="barra-piena" style="width: 4.7%"></span></span>
+                    <span class="mazzo-top">9 piazzamenti in Top</span>
+                </label>
+                <label class="mazzo-chiudi">
+                    <input type="radio" name="mazzo" class="scelta-mazzo">
+                </label>
             </div>
+            <section class="riquadro liste-top">
+                <h2 class="titolo-riquadro">Liste in Top</h2>
+                <p class="messaggio-vuoto">Al momento non ci sono liste in Top per questo mazzo.</p>
+            </section>
 
-            <div class="mazzo">
-                <img src="img/mazzi/radiant-typhoon.jpg" alt="Illustrazione del mazzo Radiant Typhoon">
-                <div class="mazzo-riga">
-                    <span class="mazzo-nome">Radiant Typhoon</span>
-                    <span class="mazzo-percentuale">2,8%</span>
-                </div>
-                <div class="barra"><div class="barra-piena" style="width: 2.8%"></div></div>
-                <p class="mazzo-top">5 piazzamenti in Top</p>
+            <div class="mazzo-scelta">
+                <label class="mazzo">
+                    <input type="radio" name="mazzo" class="scelta-mazzo apri">
+                    <img src="img/mazzi/radiant-typhoon.jpg" alt="Illustrazione del mazzo Radiant Typhoon">
+                    <span class="mazzo-riga">
+                        <span class="mazzo-nome">Radiant Typhoon</span>
+                        <span class="mazzo-percentuale">2,8%</span>
+                    </span>
+                    <span class="barra"><span class="barra-piena" style="width: 2.8%"></span></span>
+                    <span class="mazzo-top">5 piazzamenti in Top</span>
+                </label>
+                <label class="mazzo-chiudi">
+                    <input type="radio" name="mazzo" class="scelta-mazzo">
+                </label>
             </div>
+            <section class="riquadro liste-top">
+                <h2 class="titolo-riquadro">Liste in Top</h2>
+                <p class="messaggio-vuoto">Al momento non ci sono liste in Top per questo mazzo.</p>
+            </section>
 
-            <div class="mazzo">
-                <img src="img/mazzi/sacred-beasts.jpg" alt="Illustrazione del mazzo Sacred Beasts">
-                <div class="mazzo-riga">
-                    <span class="mazzo-nome">Sacred Beasts</span>
-                    <span class="mazzo-percentuale">2,2%</span>
-                </div>
-                <div class="barra"><div class="barra-piena" style="width: 2.2%"></div></div>
-                <p class="mazzo-top">4 piazzamenti in Top</p>
+            <div class="mazzo-scelta">
+                <label class="mazzo">
+                    <input type="radio" name="mazzo" class="scelta-mazzo apri">
+                    <img src="img/mazzi/sacred-beasts.jpg" alt="Illustrazione del mazzo Sacred Beasts">
+                    <span class="mazzo-riga">
+                        <span class="mazzo-nome">Sacred Beasts</span>
+                        <span class="mazzo-percentuale">2,2%</span>
+                    </span>
+                    <span class="barra"><span class="barra-piena" style="width: 2.2%"></span></span>
+                    <span class="mazzo-top">4 piazzamenti in Top</span>
+                </label>
+                <label class="mazzo-chiudi">
+                    <input type="radio" name="mazzo" class="scelta-mazzo">
+                </label>
             </div>
+            <section class="riquadro liste-top">
+                <h2 class="titolo-riquadro">Liste in Top</h2>
+                <p class="messaggio-vuoto">Al momento non ci sono liste in Top per questo mazzo.</p>
+            </section>
         </section>
 
 
@@ -211,55 +253,105 @@
         <span class="tag tag-bordo tier">Tier 3</span>
         <section class="griglia-mazzi-5 fine-pagina">
 
-            <div class="mazzo">
-                <img src="img/mazzi/blitzclique.jpg" alt="Illustrazione del mazzo Blitzclique">
-                <div class="mazzo-riga">
-                    <span class="mazzo-nome">Blitzclique</span>
-                    <span class="mazzo-percentuale">2,2%</span>
-                </div>
-                <div class="barra"><div class="barra-piena" style="width: 2.2%"></div></div>
-                <p class="mazzo-top">4 piazzamenti in Top</p>
+            <div class="mazzo-scelta">
+                <label class="mazzo">
+                    <input type="radio" name="mazzo" class="scelta-mazzo apri">
+                    <img src="img/mazzi/blitzclique.jpg" alt="Illustrazione del mazzo Blitzclique">
+                    <span class="mazzo-riga">
+                        <span class="mazzo-nome">Blitzclique</span>
+                        <span class="mazzo-percentuale">2,2%</span>
+                    </span>
+                    <span class="barra"><span class="barra-piena" style="width: 2.2%"></span></span>
+                    <span class="mazzo-top">4 piazzamenti in Top</span>
+                </label>
+                <label class="mazzo-chiudi">
+                    <input type="radio" name="mazzo" class="scelta-mazzo">
+                </label>
             </div>
+            <section class="riquadro liste-top">
+                <h2 class="titolo-riquadro">Liste in Top</h2>
+                <p class="messaggio-vuoto">Al momento non ci sono liste in Top per questo mazzo.</p>
+            </section>
 
-            <div class="mazzo">
-                <img src="img/mazzi/destiny-hero.jpg" alt="Illustrazione del mazzo Destiny HERO">
-                <div class="mazzo-riga">
-                    <span class="mazzo-nome">Destiny HERO</span>
-                    <span class="mazzo-percentuale">1,9%</span>
-                </div>
-                <div class="barra"><div class="barra-piena" style="width: 1.9%"></div></div>
-                <p class="mazzo-top">3 piazzamenti in Top</p>
+            <div class="mazzo-scelta">
+                <label class="mazzo">
+                    <input type="radio" name="mazzo" class="scelta-mazzo apri">
+                    <img src="img/mazzi/destiny-hero.jpg" alt="Illustrazione del mazzo Destiny HERO">
+                    <span class="mazzo-riga">
+                        <span class="mazzo-nome">Destiny HERO</span>
+                        <span class="mazzo-percentuale">1,9%</span>
+                    </span>
+                    <span class="barra"><span class="barra-piena" style="width: 1.9%"></span></span>
+                    <span class="mazzo-top">3 piazzamenti in Top</span>
+                </label>
+                <label class="mazzo-chiudi">
+                    <input type="radio" name="mazzo" class="scelta-mazzo">
+                </label>
             </div>
+            <section class="riquadro liste-top">
+                <h2 class="titolo-riquadro">Liste in Top</h2>
+                <p class="messaggio-vuoto">Al momento non ci sono liste in Top per questo mazzo.</p>
+            </section>
 
-            <div class="mazzo">
-                <img src="img/mazzi/sky-striker.jpg" alt="Illustrazione del mazzo Sky Striker">
-                <div class="mazzo-riga">
-                    <span class="mazzo-nome">Sky Striker</span>
-                    <span class="mazzo-percentuale">1,6%</span>
-                </div>
-                <div class="barra"><div class="barra-piena" style="width: 1.6%"></div></div>
-                <p class="mazzo-top">3 piazzamenti in Top</p>
+            <div class="mazzo-scelta">
+                <label class="mazzo">
+                    <input type="radio" name="mazzo" class="scelta-mazzo apri">
+                    <img src="img/mazzi/sky-striker.jpg" alt="Illustrazione del mazzo Sky Striker">
+                    <span class="mazzo-riga">
+                        <span class="mazzo-nome">Sky Striker</span>
+                        <span class="mazzo-percentuale">1,6%</span>
+                    </span>
+                    <span class="barra"><span class="barra-piena" style="width: 1.6%"></span></span>
+                    <span class="mazzo-top">3 piazzamenti in Top</span>
+                </label>
+                <label class="mazzo-chiudi">
+                    <input type="radio" name="mazzo" class="scelta-mazzo">
+                </label>
             </div>
+            <section class="riquadro liste-top">
+                <h2 class="titolo-riquadro">Liste in Top</h2>
+                <p class="messaggio-vuoto">Al momento non ci sono liste in Top per questo mazzo.</p>
+            </section>
 
-            <div class="mazzo">
-                <img src="img/mazzi/rokket.jpg" alt="Illustrazione del mazzo Rokket">
-                <div class="mazzo-riga">
-                    <span class="mazzo-nome">Rokket</span>
-                    <span class="mazzo-percentuale">1,6%</span>
-                </div>
-                <div class="barra"><div class="barra-piena" style="width: 1.6%"></div></div>
-                <p class="mazzo-top">2 piazzamenti in Top</p>
+            <div class="mazzo-scelta">
+                <label class="mazzo">
+                    <input type="radio" name="mazzo" class="scelta-mazzo apri">
+                    <img src="img/mazzi/rokket.jpg" alt="Illustrazione del mazzo Rokket">
+                    <span class="mazzo-riga">
+                        <span class="mazzo-nome">Rokket</span>
+                        <span class="mazzo-percentuale">1,6%</span>
+                    </span>
+                    <span class="barra"><span class="barra-piena" style="width: 1.6%"></span></span>
+                    <span class="mazzo-top">2 piazzamenti in Top</span>
+                </label>
+                <label class="mazzo-chiudi">
+                    <input type="radio" name="mazzo" class="scelta-mazzo">
+                </label>
             </div>
+            <section class="riquadro liste-top">
+                <h2 class="titolo-riquadro">Liste in Top</h2>
+                <p class="messaggio-vuoto">Al momento non ci sono liste in Top per questo mazzo.</p>
+            </section>
 
-            <div class="mazzo">
-                <img src="img/mazzi/witchcrafter.jpg" alt="Illustrazione del mazzo Witchcrafter">
-                <div class="mazzo-riga">
-                    <span class="mazzo-nome">Witchcrafter</span>
-                    <span class="mazzo-percentuale">1,6%</span>
-                </div>
-                <div class="barra"><div class="barra-piena" style="width: 1.6%"></div></div>
-                <p class="mazzo-top">2 piazzamenti in Top</p>
+            <div class="mazzo-scelta">
+                <label class="mazzo">
+                    <input type="radio" name="mazzo" class="scelta-mazzo apri">
+                    <img src="img/mazzi/witchcrafter.jpg" alt="Illustrazione del mazzo Witchcrafter">
+                    <span class="mazzo-riga">
+                        <span class="mazzo-nome">Witchcrafter</span>
+                        <span class="mazzo-percentuale">1,6%</span>
+                    </span>
+                    <span class="barra"><span class="barra-piena" style="width: 1.6%"></span></span>
+                    <span class="mazzo-top">2 piazzamenti in Top</span>
+                </label>
+                <label class="mazzo-chiudi">
+                    <input type="radio" name="mazzo" class="scelta-mazzo">
+                </label>
             </div>
+            <section class="riquadro liste-top">
+                <h2 class="titolo-riquadro">Liste in Top</h2>
+                <p class="messaggio-vuoto">Al momento non ci sono liste in Top per questo mazzo.</p>
+            </section>
         </section>
 
     </main>
@@ -270,14 +362,8 @@
             <a href="index.html" class="logo">
                 <img src="img/logo.svg" alt="Meta Duel">
             </a>
-            <nav class="footer-menu">
-                <a href="index.html">Home</a>
-                <a href="tornei.html">Tornei</a>
-                <a href="mazzi.html">Mazzi Più Giocati</a>
-                <a href="espansioni.html">Prossime Espansioni</a>
-            </nav>
+            <p class="footer-nota">Sito non ufficiale. Yu-Gi-Oh! e le immagini delle carte appartengono a Konami.</p>
         </div>
-        <p class="footer-nota">Sito non ufficiale. Yu-Gi-Oh! e le immagini delle carte appartengono a Konami.</p>
     </footer>
 
 </body>
