@@ -1698,13 +1698,20 @@ main:has(#set-pride:checked) .set-pride {
     .bottone-menu {
         display: flex;
         align-items: center;
-        justify-content: center;
-        width: 44px;                 /* abbastanza grande da toccare col dito */
-        height: 44px;
+        gap: 10px;                   /* spazio tra il nome della pagina e l'icona */
+        height: 44px;                /* abbastanza alto da toccare col dito */
+        padding: 0 12px;
         border: 1px solid var(--bordo);
         border-radius: 8px;
-        font-size: 22px;
+        font-size: 22px;             /* grandezza dell'icona ☰ / ✕ */
         cursor: pointer;
+    }
+
+    /* Nome della pagina accanto all'icona (es. "Tornei") */
+    .nome-pagina {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--testo-secondario);
     }
 
     /* Di base si vede ☰, non ✕ */
@@ -1835,6 +1842,25 @@ main:has(#set-pride:checked) .set-pride {
 /* ---------- 16. TELEFONI ----------
    Sotto i 600px: testi un po' più piccoli e alcune parti semplificate */
 @media (max-width: 600px) {
+    /* Header: logo più piccolo, così c'è posto per il nome della pagina accanto a ☰ */
+    .navbar {
+        padding: 12px 16px;
+    }
+
+    .logo img {
+        height: 24px;
+    }
+
+    .bottone-menu {
+        gap: 8px;
+        padding: 0 10px;
+    }
+
+    .nome-pagina {
+        font-size: 13px;
+        white-space: nowrap;         /* il nome della pagina resta su una riga */
+    }
+
     .titolo-sezione {
         font-size: 24px;
     }
