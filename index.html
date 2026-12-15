@@ -34,6 +34,15 @@
             <img src="img/logo.svg" alt="Meta Duel">
         </a>
 
+        <!-- Bottone del menu per il telefono: si vede solo sugli schermi piccoli.
+             È un checkbox nascosto (come i filtri dei tornei): toccando l'icona
+             il checkbox si spunta e il CSS mostra il menu -->
+        <input type="checkbox" id="apri-menu" class="apri-menu">
+        <label for="apri-menu" class="bottone-menu">
+            <span class="icona-apri">☰</span>
+            <span class="icona-chiudi">✕</span>
+        </label>
+
         <!-- Menu di navigazione: la classe "attivo" indica la pagina in cui siamo -->
         <nav class="menu">
             <a href="index.html" class="attivo">Home</a>

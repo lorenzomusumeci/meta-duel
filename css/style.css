@@ -122,6 +122,17 @@ select:focus-visible {
     background-color: var(--viola);
 }
 
+/* Menu a tendina del telefono: sul computer checkbox e icona non si vedono
+   (le regole per il telefono sono nella sezione 15) */
+.apri-menu {
+    position: absolute;
+    opacity: 0;                      /* checkbox invisibile */
+}
+
+.bottone-menu {
+    display: none;
+}
+
 
 
 /* ---------- 4. ELEMENTI RIUTILIZZABILI ---------- */
@@ -1678,14 +1689,60 @@ main:has(#set-pride:checked) .set-pride {
 /* ---------- 15. SCHERMI PICCOLI ----------
    Sotto i 900px di larghezza le colonne vanno una sotto l'altra */
 @media (max-width: 900px) {
+    /* Header: logo a sinistra e icona ☰ a destra, il menu è nascosto */
     .navbar {
-        flex-wrap: wrap;             /* se non c'è spazio, gli elementi vanno a capo */
-        gap: 12px;
-        padding: 16px 24px;
+        flex-wrap: wrap;             /* il menu, quando si apre, va sulla riga sotto */
+        padding: 12px 24px;
+    }
+
+    .bottone-menu {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;                 /* abbastanza grande da toccare col dito */
+        height: 44px;
+        border: 1px solid var(--bordo);
+        border-radius: 8px;
+        font-size: 22px;
+        cursor: pointer;
+    }
+
+    /* Di base si vede ☰, non ✕ */
+    .icona-chiudi {
+        display: none;
     }
 
     .menu {
-        flex-wrap: wrap;             /* le voci del menu vanno a capo */
+        display: none;               /* menu chiuso */
+        flex-direction: column;      /* le voci una sotto l'altra */
+        width: 100%;
+        padding-top: 12px;
+    }
+
+    .menu a {
+        padding: 12px 16px;
+    }
+
+    /* Menu aperto: il checkbox è spuntato.
+       "~" vuol dire "un elemento che viene dopo", qui il menu */
+    .apri-menu:checked ~ .menu {
+        display: flex;
+    }
+
+    /* Menu aperto: l'icona diventa ✕.
+       "+" vuol dire "l'elemento subito dopo", qui l'icona */
+    .apri-menu:checked + .bottone-menu .icona-apri {
+        display: none;
+    }
+
+    .apri-menu:checked + .bottone-menu .icona-chiudi {
+        display: inline;
+    }
+
+    /* Hover sull'icona, o icona scelta con la tastiera: bordo viola chiaro */
+    .bottone-menu:hover,
+    .apri-menu:focus-visible + .bottone-menu {
+        border-color: var(--hover);
     }
 
     .hero h1 {
@@ -1719,9 +1776,22 @@ main:has(#set-pride:checked) .set-pride {
     /* Pagine nuove: meno colonne sul telefono */
     .griglia-mazzi-3,
     .griglia-mazzi-5,
-    .timeline,
     .lista-dati {
         grid-template-columns: 1fr 1fr;
+    }
+
+    /* Timeline delle uscite: i set stanno su una sola riga
+       e si scorrono col dito da destra a sinistra */
+    .timeline {
+        display: flex;
+        overflow-x: auto;            /* se non c'è spazio compare lo scorrimento orizzontale */
+        scroll-snap-type: x mandatory; /* lo scorrimento si ferma sempre all'inizio di un set */
+        padding-bottom: 10px;        /* spazio per la barra di scorrimento */
+    }
+
+    .timeline-voce {
+        flex: 0 0 70%;               /* ogni set è largo il 70% dello schermo: si vede l'inizio del successivo */
+        scroll-snap-align: start;
     }
 
     .evidenza-griglia,
@@ -1758,5 +1828,79 @@ main:has(#set-pride:checked) .set-pride {
 
     .lista-testa > img {
         display: none;
+    }
+}
+
+
+/* ---------- 16. TELEFONI ----------
+   Sotto i 600px: testi un po' più piccoli e alcune parti semplificate */
+@media (max-width: 600px) {
+    .titolo-sezione {
+        font-size: 24px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    /* Schede dei mazzi: nome e percentuale più piccoli, così stanno sulla stessa riga */
+    .mazzo img,
+    .griglia-mazzi-5 .mazzo img {
+        height: 100px;
+    }
+
+    .mazzo-nome {
+        font-size: 13px;
+    }
+
+    .mazzo-percentuale,
+    .griglia-mazzi-5 .mazzo-percentuale {
+        font-size: 18px;
+    }
+
+    /* Scheda di una lista: i testi non stanno più sopra l'immagine
+       ma sotto, così non si sovrappongono al tag del torneo */
+    .lista-card > img {
+        height: 110px;
+    }
+
+    .lista-card-info {
+        position: static;            /* torna nel flusso normale, sotto l'immagine */
+        background: var(--card);
+    }
+
+    .lista-card h3 {
+        font-size: 18px;
+    }
+
+    /* Tabelle del report: testo più piccolo e un po' di spazio tra le colonne */
+    .tabella {
+        font-size: 14px;
+    }
+
+    .tabella th,
+    .tabella td {
+        padding-right: 8px;
+    }
+
+    /* La barra si nasconde: sul telefono basta la percentuale scritta */
+    .tabella .colonna-barra {
+        display: none;
+    }
+
+    .tabella .numero {
+        width: auto;
+    }
+
+    .mazzo-cella img {
+        width: 24px;
+        height: 24px;
+    }
+
+    /* Bottone "Vedi lista" della Top 8 più piccolo e su una riga sola */
+    .top8 .bottone-secondario {
+        padding: 6px 10px;
+        font-size: 13px;
+        white-space: nowrap;         /* il testo del bottone non va a capo */
     }
 }
